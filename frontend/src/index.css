@@ -1,0 +1,166 @@
+/* src/index.css - core design tokens + global styles */
+
+:root{
+  /* Palette */
+  --bg: #f6f8fb;           /* page background */
+  --surface: #ffffff;      /* cards */
+  --muted: #6c757d;
+  --accent: #0d6efd;       /* primary blue */
+  --accent-2: #0dcaf0;     /* bright cyan */
+  --ink: #111827;
+  --glass: rgba(255,255,255,0.6);
+
+  /* Spacing & radius */
+  --radius: 12px;
+  --card-radius: 14px;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+html,body,#root{ height:100%; }
+
+body{
+  margin:0;
+  /* Using gradient fallback; actual bg image applied inline in App.js to avoid css-loader resolving error */
+  background: linear-gradient(180deg, var(--bg), #f3f6fa 300px);
+  color:var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* Flex layout to keep footer at bottom */
+#root > .app-shell{ min-height:100%; display:flex; flex-direction:column; }
+.app-shell main{ flex:1 0 auto; }
+.site-footer{ margin-top:auto; background:rgba(255,255,255,0.75); backdrop-filter: blur(6px); }
+.footer-contact{ font-weight:500; }
+
+/* Intro hero (lightweight) */
+.hero-intro {
+  position: relative;
+  padding: 3.5rem 0 2.25rem; /* vertical spacing only */
+  margin: 0; /* remove extra visual edge */
+  background: none; /* remove dark overlay block */
+  border: none;
+  border-radius: 0; /* no rounded rectangle */
+  box-shadow: none;
+  color: #fff;
+}
+.hero-intro-inner { max-width: 960px; }
+/* Add a subtle top gradient overlay across the full viewport for text readability */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 360px;
+  pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.15), rgba(0,0,0,0));
+  z-index: 0;
+}
+.hero-intro, .hero-intro-inner { position: relative; z-index: 1; }
+
+/* Enlarged hero typography */
+.hero-title { font-size: clamp(2.4rem, 5.2vw, 3.75rem); line-height:1.12; letter-spacing:-0.5px; }
+.hero-sub { font-size: clamp(1.05rem, 1.3vw, 1.35rem); max-width: 780px; }
+.hero-cta-group .btn { padding: 0.9rem 1.55rem; font-size: 1.05rem; font-weight:600; }
+.hero-btn-main { box-shadow: 0 10px 32px rgba(13,110,253,0.35); }
+.hero-btn-alt { background: rgba(255,255,255,0.20); backdrop-filter: blur(4px); }
+.hero-btn-alt:hover { background: rgba(255,255,255,0.32); }
+
+@media (max-width: 640px){
+  .hero-title { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .hero-cta-group .btn { width:100%; justify-content:center; }
+}
+.hero-btn-alt { border: none; background: rgba(255,255,255,0.18); color:#fff; }
+.hero-btn-alt:hover { background: rgba(255,255,255,0.28); color:#fff; }
+
+/* Headings */
+h1,h2,h3,h4{
+  font-family: var(--font-serif);
+  color: var(--ink);
+}
+
+/* Cards */
+.card{
+  background: var(--surface);
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 24px rgba(16,24,40,0.06);
+}
+
+/* Buttons - default neutral style; use .btn-accent for primary */
+.btn {
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  transition: transform .12s ease, box-shadow .12s ease;
+  box-shadow: 0 6px 18px rgba(13,110,253,0.06);
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:focus { outline: 3px solid rgba(13,110,253,0.12); outline-offset: 2px; }
+
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: white;
+  box-shadow: 0 10px 30px rgba(13,110,253,0.12);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(15,23,42,0.06);
+  color: var(--ink);
+}
+
+/* Navbar */
+.site-nav {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  box-shadow: 0 4px 20px rgba(16,24,40,0.04);
+}
+
+/* Hero */
+.hero {
+  padding: 4.5rem 0;
+}
+.hero-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 12px 40px rgba(13,110,253,0.06);
+}
+
+
+
+
+/* Featured carousel small */
+.carousel .carousel-item {
+  min-height: 88px;
+}
+
+/* Startup card tweaks */
+.startup-logo {
+  width:72px; height:72px; object-fit:cover; border-radius:12px;
+}
+
+/* Small helpful utilities */
+.text-muted { color: var(--muted) !important; }
+.lead { color: rgba(17,24,39,0.8); font-size:1.05rem; }
+
+/* Footer */
+.site-footer {
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* responsive niceties */
+@media (max-width: 768px){
+  .hero { padding: 2.5rem 0; }
+  .hero-card { padding: 1rem; border-radius: 12px; }
+}
